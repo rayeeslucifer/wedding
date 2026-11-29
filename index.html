@@ -123,6 +123,10 @@
     .countdown-section{position:relative;width:min(55svh,100vw);aspect-ratio:675 / 1200;margin:0 auto;padding:clamp(54px,8vh,92px) clamp(30px,6vw,52px);overflow:hidden;text-align:center;background:var(--wallpaper) center top / 100% 100% no-repeat;color:#fff0d4;display:flex;flex-direction:column;align-items:center;justify-content:center}
     .countdown-section::before{content:"✦　✿　✦";position:absolute;top:clamp(92px,15vh,125px);left:50%;padding:0 12px;background:transparent;color:#f1d89f;font-size:15px;transform:translateX(-50%)}
     .countdown-section > :not(.petal-rain){position:relative;z-index:2}
+    .countdown-section .thank-you-message{position:relative;isolation:isolate;margin:clamp(20px,4vh,34px) 0 0;color:#25201e;font-family:"Parisienne","Brush Script MT",cursive;font-size:clamp(38px,5.5vh,48px);font-weight:400;line-height:1.2;white-space:nowrap;text-shadow:0 1px 0 rgba(255,250,239,.75)}
+    .thank-you-flourish{position:absolute;top:58%;left:50%;z-index:-1;width:min(320px,calc(100vw - 72px));height:34px;overflow:visible;transform:translate(-50%,-50%);pointer-events:none}
+    .thank-you-flourish path{fill:none;stroke:#25201e;stroke-width:1.2;stroke-linecap:round}
+    .thank-you-lotus{display:block;width:min(180px,58%);max-height:105px;margin:12px auto 0;object-fit:contain;mix-blend-mode:multiply}
     .countdown-section .eyebrow{margin-bottom:8px}
     .countdown-section .save-date{margin-top:0}
     .countdown-section .countdown-title{margin-top:24px}
@@ -273,6 +277,8 @@
     </div>
 
     <a class="directions-link" href="https://maps.app.goo.gl/FYbZVbwQeV5sxmby7" target="_blank" rel="noopener noreferrer">Get directions</a>
+    <h2 class="thank-you-message">thank you<svg class="thank-you-flourish" viewBox="0 0 320 34" preserveAspectRatio="none" aria-hidden="true"><path d="M2 23C36 27 47 15 78 17C105 18 105 27 133 25C160 23 177 13 201 15C235 18 256 23 318 17"/></svg></h2>
+    <img class="thank-you-lotus" src="./thank-you-lotus.png" alt="Two pink lotus flowers on slender stems">
   </section>
 
   <script>

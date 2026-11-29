@@ -7,7 +7,7 @@
   <title>Saranya PV & Rahul — Wedding Invitation</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Yellowtail&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Parisienne&family=Yellowtail&display=swap" rel="stylesheet">
   <style>
     :root{
       --wallpaper:url("./rs3.jpg");
@@ -125,6 +125,10 @@
     .countdown-section{position:relative;width:min(55svh,100vw);aspect-ratio:675 / 1200;margin:0 auto clamp(14px,3vh,24px);padding:clamp(54px,8vh,92px) clamp(30px,6vw,52px);overflow:hidden;text-align:center;background:var(--wallpaper) center top / 100% 100% no-repeat;color:#fff0d4;display:flex;flex-direction:column;align-items:center;justify-content:center}
     .countdown-section::before{content:"✦　✿　✦";position:absolute;top:clamp(92px,15vh,125px);left:50%;padding:0 12px;background:transparent;color:#f1d89f;font-size:15px;transform:translateX(-50%)}
     .countdown-section > :not(.petal-rain){position:relative;z-index:2}
+    .countdown-section .thank-you-message{position:relative;isolation:isolate;margin:clamp(20px,4vh,34px) 0 0;color:#25201e;font-family:"Parisienne","Brush Script MT",cursive;font-size:clamp(38px,5.5vh,48px);font-weight:400;line-height:1.2;white-space:nowrap;text-shadow:0 1px 0 rgba(255,250,239,.75)}
+    .thank-you-flourish{position:absolute;top:58%;left:50%;z-index:-1;width:min(320px,calc(100vw - 72px));height:34px;overflow:visible;transform:translate(-50%,-50%);pointer-events:none}
+    .thank-you-flourish path{fill:none;stroke:#25201e;stroke-width:1.2;stroke-linecap:round}
+    .thank-you-lotus{display:block;width:min(180px,58%);max-height:105px;margin:12px auto 0;object-fit:contain;mix-blend-mode:multiply}
     .countdown-section .eyebrow{margin-bottom:8px}
     .countdown-section .save-date{margin-top:0}
     .countdown-section .countdown-title{margin-top:24px}
@@ -196,7 +200,8 @@
     @keyframes branch-sway{from{rotate:-2deg}to{rotate:2deg}}
     @keyframes bloom-drift{0%{opacity:0;transform:translate3d(0,-30px,0) rotate(-12deg)}10%{opacity:.75}80%{opacity:.58}100%{opacity:0;transform:translate3d(var(--bloom-drift),110vh,0) rotate(34deg)}}
     .flower-shower{position:absolute;inset:0;z-index:5;overflow:hidden;pointer-events:none}
-    .cover-flower{position:absolute;top:-35px;left:var(--flower-x);color:var(--flower-color);font-size:var(--flower-size);opacity:0;filter:drop-shadow(0 2px 2px rgba(96,57,38,.16));animation:flower-fall 3s cubic-bezier(.25,.55,.48,1) var(--flower-delay) both}
+    .cover-flower{position:absolute;top:var(--flower-origin-y);left:var(--flower-origin-x);color:var(--flower-color);font-size:var(--flower-size);opacity:0;filter:drop-shadow(0 2px 2px rgba(96,57,38,.16));animation:flower-burst 1.35s cubic-bezier(.16,.7,.25,1) var(--flower-delay) both}
+    @keyframes flower-burst{0%{opacity:0;transform:translate3d(0,0,0) rotate(0) scale(.2)}12%{opacity:1}100%{opacity:0;transform:translate3d(var(--flower-dx),var(--flower-dy),0) rotate(var(--flower-rotation)) scale(1.05)}}
     @keyframes flower-fall{0%{opacity:0;transform:translate3d(0,-25px,0) rotate(0) scale(.45)}15%{opacity:.95}100%{opacity:0;transform:translate3d(var(--flower-drift),650px,0) rotate(300deg) scale(1.1)}}
     .opening-gate.is-opening{pointer-events:none;animation:gate-fade .65s ease 1.15s forwards}
     .opening-gate.is-opening .opening-cover{animation:letter-open 1.8s cubic-bezier(.62,.02,.22,1) forwards}
@@ -379,6 +384,8 @@
     </div>
 
     <a class="directions-link" href="https://maps.app.goo.gl/FYbZVbwQeV5sxmby7" target="_blank" rel="noopener noreferrer">Get directions</a>
+    <h2 class="thank-you-message">thank you<svg class="thank-you-flourish" viewBox="0 0 320 34" preserveAspectRatio="none" aria-hidden="true"><path d="M2 23C36 27 47 15 78 17C105 18 105 27 133 25C160 23 177 13 201 15C235 18 256 23 318 17"/></svg></h2>
+    <img class="thank-you-lotus" src="./thank-you-lotus.png" alt="Two pink lotus flowers on slender stems">
   </section>
 
   <script>
@@ -396,7 +403,7 @@
         element.setAttribute('inert', '');
       });
       openInvitation.focus();
-      openInvitation.addEventListener('click', () => {
+      openInvitation.addEventListener('click', (event) => {
         openInvitation.disabled = true;
         const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
         const flowerDelay = reducedMotion ? 0 : 1900;
@@ -406,17 +413,26 @@
           const shower = document.createElement('span');
           shower.className = 'flower-shower';
           shower.setAttribute('aria-hidden', 'true');
+          const coverRect = openInvitation.getBoundingClientRect();
+          const originX = event.clientX ? event.clientX - coverRect.left : coverRect.width / 2;
+          const originY = event.clientY ? event.clientY - coverRect.top : coverRect.height / 2;
+          const maxDistance = Math.hypot(coverRect.width * 0.62, coverRect.height * 0.62);
           const flowers = ['✿', '❀', '✽'];
           const colors = ['#c65372', '#dc786d', '#94759e', '#718ca1', '#d3a34f', '#a1a85f'];
           for (let flowerIndex = 0; flowerIndex < 48; flowerIndex += 1) {
             const flower = document.createElement('span');
             flower.className = 'cover-flower';
             flower.textContent = flowers[flowerIndex % flowers.length];
-            flower.style.setProperty('--flower-x', `${(flowerIndex * 37) % 98}%`);
+            const angle = (flowerIndex / 48) * Math.PI * 2;
+            const distance = maxDistance * (0.62 + (flowerIndex % 5) * 0.095);
+            flower.style.setProperty('--flower-origin-x', `${originX}px`);
+            flower.style.setProperty('--flower-origin-y', `${originY}px`);
+            flower.style.setProperty('--flower-dx', `${Math.cos(angle) * distance}px`);
+            flower.style.setProperty('--flower-dy', `${Math.sin(angle) * distance}px`);
+            flower.style.setProperty('--flower-rotation', `${((flowerIndex * 73) % 720) - 360}deg`);
             flower.style.setProperty('--flower-color', colors[flowerIndex % colors.length]);
             flower.style.setProperty('--flower-size', `${12 + (flowerIndex % 4) * 5}px`);
-            flower.style.setProperty('--flower-delay', `${(flowerIndex % 7) * 0.08}s`);
-            flower.style.setProperty('--flower-drift', `${((flowerIndex * 17) % 100) - 50}px`);
+            flower.style.setProperty('--flower-delay', `${(flowerIndex % 6) * 0.025}s`);
             shower.appendChild(flower);
           }
           openInvitation.appendChild(shower);
