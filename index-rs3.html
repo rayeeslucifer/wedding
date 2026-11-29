@@ -200,7 +200,8 @@
     @keyframes branch-sway{from{rotate:-2deg}to{rotate:2deg}}
     @keyframes bloom-drift{0%{opacity:0;transform:translate3d(0,-30px,0) rotate(-12deg)}10%{opacity:.75}80%{opacity:.58}100%{opacity:0;transform:translate3d(var(--bloom-drift),110vh,0) rotate(34deg)}}
     .flower-shower{position:absolute;inset:0;z-index:5;overflow:hidden;pointer-events:none}
-    .cover-flower{position:absolute;top:var(--flower-origin-y);left:var(--flower-origin-x);color:var(--flower-color);font-size:var(--flower-size);opacity:0;filter:drop-shadow(0 2px 2px rgba(96,57,38,.16));animation:flower-burst 1.35s cubic-bezier(.16,.7,.25,1) var(--flower-delay) both}
+    .cover-flower{position:absolute;top:var(--flower-origin-y);left:var(--flower-origin-x);color:var(--flower-color);font-size:var(--flower-size);opacity:0;filter:drop-shadow(0 2px 2px rgba(96,57,38,.16));animation:flower-burst 2.1s cubic-bezier(.2,.65,.3,1) var(--flower-delay) both}
+    .cover-flower.is-petal{width:.55em;height:.75em;border-radius:90% 12% 78% 24%;background:linear-gradient(145deg,#f8d3d8,#d8798e 60%,#b84f6c);box-shadow:0 1px 3px rgba(87,38,53,.24)}
     @keyframes flower-burst{0%{opacity:0;transform:translate3d(0,0,0) rotate(0) scale(.2)}12%{opacity:1}100%{opacity:0;transform:translate3d(var(--flower-dx),var(--flower-dy),0) rotate(var(--flower-rotation)) scale(1.05)}}
     @keyframes flower-fall{0%{opacity:0;transform:translate3d(0,-25px,0) rotate(0) scale(.45)}15%{opacity:.95}100%{opacity:0;transform:translate3d(var(--flower-drift),650px,0) rotate(300deg) scale(1.1)}}
     .opening-gate.is-opening{pointer-events:none;animation:gate-fade .65s ease 1.15s forwards}
@@ -406,7 +407,7 @@
       openInvitation.addEventListener('click', (event) => {
         openInvitation.disabled = true;
         const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        const flowerDelay = reducedMotion ? 0 : 1900;
+        const flowerDelay = reducedMotion ? 0 : 2200;
         void playWeddingSong();
 
         if (!reducedMotion) {
@@ -419,12 +420,15 @@
           const maxDistance = Math.hypot(coverRect.width * 0.62, coverRect.height * 0.62);
           const flowers = ['✿', '❀', '✽'];
           const colors = ['#c65372', '#dc786d', '#94759e', '#718ca1', '#d3a34f', '#a1a85f'];
-          for (let flowerIndex = 0; flowerIndex < 48; flowerIndex += 1) {
+          for (let flowerIndex = 0; flowerIndex < 72; flowerIndex += 1) {
             const flower = document.createElement('span');
             flower.className = 'cover-flower';
+            if (flowerIndex % 4 === 0) {
+              flower.classList.add('is-petal');
+            }
             flower.textContent = flowers[flowerIndex % flowers.length];
-            const angle = (flowerIndex / 48) * Math.PI * 2;
-            const distance = maxDistance * (0.62 + (flowerIndex % 5) * 0.095);
+            const angle = (flowerIndex / 72) * Math.PI * 2;
+            const distance = maxDistance * (0.58 + (flowerIndex % 5) * 0.09);
             flower.style.setProperty('--flower-origin-x', `${originX}px`);
             flower.style.setProperty('--flower-origin-y', `${originY}px`);
             flower.style.setProperty('--flower-dx', `${Math.cos(angle) * distance}px`);
@@ -432,7 +436,7 @@
             flower.style.setProperty('--flower-rotation', `${((flowerIndex * 73) % 720) - 360}deg`);
             flower.style.setProperty('--flower-color', colors[flowerIndex % colors.length]);
             flower.style.setProperty('--flower-size', `${12 + (flowerIndex % 4) * 5}px`);
-            flower.style.setProperty('--flower-delay', `${(flowerIndex % 6) * 0.025}s`);
+            flower.style.setProperty('--flower-delay', `${(flowerIndex % 8) * 0.035}s`);
             shower.appendChild(flower);
           }
           openInvitation.appendChild(shower);
