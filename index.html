@@ -100,9 +100,10 @@
     }
     .details-section > :not(.petal-rain){position:relative;z-index:2}
     .card-front > :not(.petal-rain){position:relative;z-index:2}
-    .petal-rain{position:absolute;inset:0;z-index:1;overflow:hidden;pointer-events:none}
-    .rose-petal{position:absolute;top:-20px;left:var(--petal-x);width:9px;height:13px;border-radius:90% 12% 78% 24%;background:linear-gradient(145deg,#f3c5ca,#cf7782 60%,#aa4358);box-shadow:0 1px 3px rgba(20,0,5,.3);opacity:0;transform-origin:center;animation:rose-fall var(--petal-duration) linear var(--petal-delay) infinite}
+    .petal-rain{position:absolute;inset:0;z-index:3;overflow:hidden;pointer-events:none}
+    .rose-petal{position:absolute;top:-20px;left:var(--petal-x);width:9px;height:13px;border-radius:90% 12% 78% 24%;background:linear-gradient(145deg,#f8d3d8,#d8798e 60%,#b84f6c);box-shadow:0 1px 3px rgba(87,38,53,.24);opacity:0;transform-origin:center;animation:rose-fall var(--petal-duration) linear var(--petal-delay) infinite}
     .rose-petal::after{content:"";position:absolute;top:2px;left:4px;width:1px;height:8px;background:rgba(255,230,218,.42);transform:rotate(12deg)}
+    .falling-flower{position:absolute;top:-35px;left:var(--flower-x);color:var(--flower-color);font-size:var(--flower-size);line-height:1;opacity:0;filter:drop-shadow(0 1px 2px rgba(78,51,35,.14));animation:flower-fall var(--flower-duration) linear var(--flower-delay) infinite}
     .details-section .eyebrow{margin:0 0 12px;font-family:var(--sans);font-size:12px;letter-spacing:.18em}
     .event-date{margin:0;color:#ffe4a8;font-family:var(--serif);font-size:clamp(23px,3.8vw,30px);font-weight:600;white-space:nowrap}
     .event-time{margin:3px 0 30px;font-family:var(--serif);font-size:22px;color:#fff4df}
@@ -168,6 +169,7 @@
     @keyframes fadeInUp{0%{opacity:0;transform:translateY(12px)}100%{opacity:1;transform:translateY(0)}}
     @keyframes sway{0%,100%{transform:rotate(0deg)}50%{transform:rotate(2deg)}}
     @keyframes rose-fall{0%{opacity:0;transform:translate3d(0,-3vh,0) rotate(0)}10%{opacity:.72}50%{transform:translate3d(14px,55vh,0) rotate(175deg)}92%{opacity:.7}100%{opacity:0;transform:translate3d(-13px,108vh,0) rotate(360deg)}}
+    @keyframes flower-fall{0%{opacity:0;transform:translate3d(0,-4vh,0) rotate(-18deg) scale(.8)}12%{opacity:.78}85%{opacity:.68}100%{opacity:0;transform:translate3d(var(--flower-drift),108vh,0) rotate(300deg) scale(1.12)}}
 
     .diyas{position:absolute;z-index:2;bottom:34px;left:50%;width:210px;height:54px;transform:translateX(-50%);border-bottom:2px solid rgba(238,202,121,.8)}
     .diyas::before,.diyas::after{content:"";position:absolute;bottom:0;width:30px;height:48px;border-radius:50% 50% 38% 38%;background:radial-gradient(ellipse at 50% 15%,#fff8a5 0 7%,#f6ae22 18%,#ab4b13 34%,#9a681f 60%,#54240f 100%);box-shadow:0 0 14px rgba(255,166,35,.6);transform-origin:50% 100%;animation:flame-flicker 1.8s ease-in-out infinite alternate}
@@ -193,6 +195,20 @@
       *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
       .rose-petal{display:none}
     }
+    :root{--green:#71816a;--green-soft:#a5ad8f;--rose:#b57f80}
+    body{background:#edf0e8}
+    .card-front::after,.details-section::after,.countdown-section::after{border-color:rgba(177,153,126,.78);box-shadow:inset 0 0 0 4px rgba(177,153,126,.1),inset 0 0 0 5px rgba(177,153,126,.48);background:radial-gradient(circle,#9d7d60 0 2px,transparent 2.5px) top left/12px 12px no-repeat,radial-gradient(circle,#9d7d60 0 2px,transparent 2.5px) top right/12px 12px no-repeat,radial-gradient(circle,#9d7d60 0 2px,transparent 2.5px) bottom left/12px 12px no-repeat,radial-gradient(circle,#9d7d60 0 2px,transparent 2.5px) bottom right/12px 12px no-repeat}
+    .wedding-date{display:flex;flex-direction:column;align-items:center;gap:4px;margin-top:24px;padding:12px 24px;border:1px solid rgba(177,153,126,.72);outline:1px solid rgba(177,153,126,.28);outline-offset:4px;background:rgba(255,252,247,.88);color:#70451f}
+    .details-date{display:flex;flex-direction:column;align-items:center;margin-bottom:14px;padding:7px 25px;border:1px solid rgba(177,153,126,.72);outline:1px solid rgba(177,153,126,.28);outline-offset:3px;background:rgba(255,252,247,.88);color:#70451f}
+    .music{border-color:rgba(104,123,98,.52);background:rgba(248,250,244,.94)}
+    .music:hover{background:#fffdf8}
+    .music.is-playing{background:var(--green);border-color:#93a08a}
+    .rose-petal{background:linear-gradient(145deg,#f8d3d8,#d8798e 60%,#b84f6c);box-shadow:0 1px 3px rgba(87,38,53,.24)}
+    .card-front,.details-section,.countdown-section{color:#38251d}
+    .card-front .line,.card-front .line.sub,.details-invitation,.details-journey,.details-blessing,.details-family,.details-venue-address,.countdown-unit span{color:#38251d;font-weight:500}
+    .details-date .date-side,.details-date .date-center span,.details-date .date-center strong{color:#493324;font-weight:600}
+    .details-venue-label,.details-family strong,.wedding-date span{color:#513927;font-weight:600}
+    .save-date,.countdown-title{color:#402b20}
   </style>
 </head>
 <body>
@@ -204,8 +220,8 @@
       <div class="petal-rain" aria-hidden="true"></div>
       <div class="invitation-content">
         <h1>Saranya</h1>
-        <div class="line">Daughter of Vijayan &amp; Susheela</div>
-        <div class="line sub">Puthanpurayil House</div>
+        <div class="line">Daughter of Vijayan &amp; Suseela</div>
+        <div class="line sub">Puthenpura House</div>
         <div class="amp">&amp;</div>
         <h1>Rahul</h1>
         <div class="line">Son of Balan &amp; Usha Kumari</div>
@@ -263,13 +279,28 @@
 
     if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       document.querySelectorAll('.petal-rain').forEach((rainContainer, containerIndex) => {
-        for (let petalIndex = 0; petalIndex < 9; petalIndex += 1) {
+        for (let petalIndex = 0; petalIndex < 24; petalIndex += 1) {
           const petal = document.createElement('span');
           petal.className = 'rose-petal';
-          petal.style.setProperty('--petal-x', `${8 + ((petalIndex * 19 + containerIndex * 11) % 84)}%`);
-          petal.style.setProperty('--petal-duration', `${13 + (petalIndex % 5) * 1.8}s`);
-          petal.style.setProperty('--petal-delay', `${-(petalIndex * 2.2 + containerIndex * 4)}s`);
+          petal.style.setProperty('--petal-x', `${(petalIndex * 41 + containerIndex * 17) % 98}%`);
+          petal.style.setProperty('--petal-duration', `${20 + (petalIndex % 6) * 2.4}s`);
+          petal.style.setProperty('--petal-delay', `${-(petalIndex * 1.7 + containerIndex * 2)}s`);
           rainContainer.appendChild(petal);
+        }
+        const flowerColors = ['#c65372', '#dc786d', '#94759e', '#718ca1', '#d3a34f', '#a1a85f'];
+        const flowerShapes = ['✿', '❀', '✽'];
+        for (let flowerIndex = 0; flowerIndex < 8; flowerIndex += 1) {
+          const flower = document.createElement('span');
+          flower.className = 'falling-flower';
+          flower.setAttribute('aria-hidden', 'true');
+          flower.textContent = flowerShapes[flowerIndex % flowerShapes.length];
+          flower.style.setProperty('--flower-x', `${(flowerIndex * 43 + containerIndex * 19) % 97}%`);
+          flower.style.setProperty('--flower-color', flowerColors[flowerIndex % flowerColors.length]);
+          flower.style.setProperty('--flower-size', `${14 + (flowerIndex % 3) * 5}px`);
+          flower.style.setProperty('--flower-duration', `${24 + (flowerIndex % 5) * 2.5}s`);
+          flower.style.setProperty('--flower-delay', `${-(flowerIndex * 3.2 + containerIndex * 3)}s`);
+          flower.style.setProperty('--flower-drift', `${((flowerIndex * 17) % 70) - 35}px`);
+          rainContainer.appendChild(flower);
         }
       });
     }
